@@ -349,7 +349,7 @@ st.markdown("""
     </h1>
     <p style="color: #e0f2fe; margin-top: 0.75rem; font-size: 1.2rem; font-weight: 400; max-width: 92%; line-height: 1.5;">
         A high-fidelity two-engine AI sandbox bridging <b>KSDE Building Leadership Standards (PreK–12)</b> (School Leaders), 
-        <b>ISTE Standards</b>, and <b>InTASC / PSEL / TPACK / CAEP Frameworks</b> (Educators) 
+        <b>ISTE Standards</b>, and <b>InTASC / TPACK / CAEP Frameworks</b> (Educators) 
         to navigate the unpredictable, high-stakes clinical realities of school ecosystems.
     </p>
 </div>
@@ -463,13 +463,16 @@ with tab_sim:
             sim_mode = "🎮 Practice Case Playroom"
             
         role = st.selectbox("Select Your Focus Role", ["Classroom Teacher / Preservice Candidate", "School Building Administrator (Principal)", "District Administrator (Superintendent)"])
-        topic = st.selectbox("Standards Alignment Focus", [
-    "Ethics & Professional Norms (KSDE Building Leadership Std 2 / PSEL #2 / InTASC #9)",
-    "Student Access, Culture & Climate (KSDE Building Leadership Std 3 / PSEL #3 / InTASC #2)",
-    "Learning, Instruction & Technology (KSDE Building Leadership Std 4 / ISTE Leaders & Coaches / TPACK)",
-    "Mission, Vision & Continuous Improvement (KSDE Building Leadership Std 1 / PSEL #1 & #10 / CAEP R5)",
-    "Program Quality & Continuous Improvement (CAEP R5 / RA5 / PSEL #10)"
-])
+        topic = st.selectbox(
+                    "Standards Alignment Focus",
+                    [
+                        "Ethics & Professional Norms (KSDE Building Leadership Std 2 / InTASC #9)",
+                        "Student Access, Culture & Climate (KSDE Building Leadership Std 3 / InTASC #2)",
+                        "Learning, Instruction & Technology (KSDE Building Leadership Std 4 / ISTE Leaders & Coaches / TPACK)",
+                        "Mission, Vision & Continuous Improvement (KSDE Building Leadership Std 1 / CAEP R5)",
+                        "Program Quality & Continuous Improvement (CAEP R5 / RA5)",
+                    ],
+                )
         difficulty = st.select_slider("Select Simulation Difficulty", options=["Beginner", "Moderate", "High", "Extreme"])
         
         # Selectable interaction intensity/temperament
@@ -687,34 +690,26 @@ with tab_desk:
         "Select standards to audit against:",
         [
             "KSDE Building Leadership Std 1: Mission, Vision, and Improvement",
-            "KSDE Building Leadership Std 2: Ethics and Professional Norms",
-            "KSDE Building Leadership Std 3: Student Access, Student Success, School Culture and Climate",
-            "KSDE Building Leadership Std 4: Learning and Instruction",
-            "PSEL Standard 1: Mission, Vision, and Core Values",
-            "PSEL Standard 2: Ethics and Professional Norms",
-            "PSEL Standard 3: Student Access, Support, and Culture",
-            "PSEL Standard 4: Curriculum, Instruction, and Assessment",
-            "PSEL Standard 5: Community of Care and Support for Students",
-            "PSEL Standard 6: Professional Capacity of School Personnel",
-            "PSEL Standard 7: Professional Community for Teachers and Staff",
-            "PSEL Standard 8: Meaningful Engagement of Families and Community",
-            "PSEL Standard 9: Operations and Management",
-            "PSEL Standard 10: School Improvement",
-            "InTASC Model Core Teaching Standards (#1 to #10)",
-            "ISTE Standards for Students",
-            "ISTE Standards for Educators",
-            "ISTE Standards for Education Leaders",
-            "ISTE Standards for Coaches",
-            "TPACK Framework (TK, TCK, CK, PCK, PK, TPK, TPACK)",
-            "CAEP 2022 Initial-Level Standards (R1 to R5)",
-            "CAEP 2022 Advanced-Level Standards (RA1 to RA5)",
-        ],
-        default=[
-            "KSDE Building Leadership Std 2: Ethics and Professional Norms",
-            "PSEL Standard 2: Ethics and Professional Norms",
-            "ISTE Standards for Educators",
-        ],
-    )
+                "KSDE Building Leadership Std 2: Ethics and Professional Norms",
+                "KSDE Building Leadership Std 3: Student Access, Student Success, School Culture and Climate",
+                "KSDE Building Leadership Std 4: Learning and Instruction",
+                "KSDE Building Leadership Std 5: Community and External Leadership",
+                "KSDE Building Leadership Std 6: Operations and Management",
+                "KSDE Building Leadership Std 7: Building Professional Capacity",
+                "InTASC Model Core Teaching Standards (#1 to #10)",
+                "ISTE Standards for Students",
+                "ISTE Standards for Educators",
+                "ISTE Standards for Education Leaders",
+                "ISTE Standards for Coaches",
+                "TPACK Framework (TK, TCK, CK, PCK, PK, TPK, TPACK)",
+                "CAEP 2022 Initial-Level Standards (R1 to R5)",
+                "CAEP 2022 Advanced-Level Standards (RA1 to RA5)",
+            ],
+            default=[
+                "KSDE Building Leadership Std 2: Ethics and Professional Norms",
+                "ISTE Standards for Educators",
+            ],
+        )
         
     with col_desk_2:
         output_format = st.selectbox("Preferred Decision Output Style", [
@@ -887,52 +882,62 @@ with tab_standards:
         <div class="card-title">📚 Standards Reference Library</div>
         <p style="color: #475569; font-size: 1.02rem; line-height: 1.6; margin: 0;">
             Browse the comprehensive libraries of national accrediting and practitioner standards. 
-            This reference contains full text and searchable components of <b>KSDE Building Leadership, PSEL, InTASC, ISTE, TPACK, and CAEP</b> to ground your daily classroom decisions and school leadership strategies in formal benchmarks.
+            This reference contains full text and searchable components of <b>KSDE Building Leadership, InTASC, ISTE, TPACK, and CAEP</b> to ground your daily classroom decisions and school leadership strategies in formal benchmarks.
         </p>
     </div>
     """, unsafe_allow_html=True)
 
-    st_cat = st.selectbox("Select Framework to Browse:", [
-        "KSDE Building Leadership Standards (PreK–12)",
-        "PSEL Standards (2015)",
-        "InTASC Model Core Teaching Standards",
-        "ISTE Suite (Students, Educators, Leaders, Coaches)",
-        "TPACK Framework",
-        "CAEP Standards (2022 Initial & Advanced)"
-    ])
+    st_cat = st.selectbox(
+        "Select Framework to Browse:",
+        [
+            "KSDE Building Leadership Standards (PreK–12)",
+            "InTASC Model Core Teaching Standards",
+            "ISTE Suite (Students, Educators, Leaders, Coaches)",
+            "TPACK Framework",
+            "CAEP Standards (2022 Initial & Advanced)"
+        ]
+    )
 
     if st_cat == "KSDE Building Leadership Standards (PreK–12)":
         st.markdown("### 🏆 KSDE Building Leadership Standards (PreK–12)")
         st.write("*Kansas State Department of Education Building Leadership Program Standards*")
         ksde_std_data = {
-            "Standard 1: Mission, Vision, and Improvement": "Understand and demonstrate the capacity to collaboratively lead, design, and implement a school mission, vision, and process for continuous improvement that reflects core priorities including data use, technology, student success, and community.",
-            "Standard 2: Ethics and Professional Norms": "Understand and demonstrate the capacity to advocate for ethical decisions and to cultivate professional norms and culture (integrity, transparency, trust, and lifelong learning).",
-            "Standard 3: Student Access, Student Success, School Culture and Climate": "Understand and demonstrate the capacity to develop and maintain fair and effective access to resources and opportunities, culturally responsive practices, and a supportive, inclusive school culture and climate.",
-            "Standard 4: Learning and Instruction": "Evaluate, develop, and implement coherent systems of curriculum, instruction, data systems, supports, and assessment."
+            "Standard 1: Mission, Vision, and Improvement": (
+                "Collaboratively lead, design, and implement a school mission, vision, and continuous "
+                "improvement process informed by data, technology, student success, and community priorities."
+            ),
+            "Standard 2: Ethics and Professional Norms": (
+                "Model and cultivate professional norms (integrity, competency, fairness, transparency, trust, "
+                "democracy, digital citizenship, and the belief that each child can learn) and evaluate, "
+                "communicate, and advocate for ethical and legal decisions."
+            ),
+            "Standard 3: Student Access, Student Success, School Culture and Climate": (
+                "Develop and maintain a safe, supportive, culturally responsive school culture and climate "
+                "that promotes student well-being, engagement, and fair access to learning opportunities and supports."
+            ),
+            "Standard 4: Learning and Instruction": (
+                "Evaluate, develop, and implement coherent systems of curriculum, instruction, data systems, "
+                "supports, and assessment that promote high expectations and student learning."
+            ),
+            "Standard 5: Community and External Leadership": (
+                "Collaboratively engage with families, community members, partners, and external constituencies "
+                "around shared goals, two-way communication, and community resources."
+            ),
+            "Standard 6: Operations and Management": (
+                "Manage school operations, resources, technology, governance systems, and legal/policy "
+                "compliance to support safe, effective, and equitable school functioning."
+            ),
+            "Standard 7: Building Professional Capacity": (
+                "Develop professional capacity, foster a collaborative professional culture, and support "
+                "ongoing staff growth, communication, and leadership."
+            ),
         }
-        for name, text in ksde_std_data.items():
+       for name, text in ksde_std_data.items():
             with st.expander(name):
                 st.write(text)
-                
-    elif st_cat == "PSEL Standards (2015)":
-        st.markdown("### ⚖️ Professional Standards for Educational Leaders (PSEL) 2015")
-        st.write("*Formerly known as the ISLLC Standards. Approved by the National Policy Board for Educational Administration (NPBEA)*")
-        
-        psel_std_data = {
-            "Standard 1: Mission, Vision, and Core Values": "Effective educational leaders develop, advocate, and enact a shared mission, vision, and core values of high-quality education and academic success and well-being of each student.",
-            "Standard 2: Ethics and Professional Norms": "Effective educational leaders act ethically and according to professional norms to promote each student’s academic success and well-being.",
-            "Standard 3: Student Access, Student Success, School Culture and Climate": "Effective educational leaders foster a supportive, inclusive school culture and climate with fair and effective access to resources and opportunities to promote each student’s academic success and well-being.",
-            "Standard 4: Curriculum, Instruction, and Assessment": "Effective educational leaders develop and support intellectually rigorous and coherent systems of curriculum, instruction, and assessment to promote each student’s academic success and well-being.",
-            "Standard 5: Community of Care and Support for Students": "Effective educational leaders cultivate an inclusive, caring, and supportive school community that promotes the academic success and well-being of each student.",
-            "Standard 6: Professional Capacity of School Personnel": "Effective educational leaders develop the professional capacity and practice of school personnel to promote each student’s academic success and well-being.",
-            "Standard 7: Professional Community for Teachers and Staff": "Effective educational leaders foster a professional community of teachers and other professional staff to promote each student’s academic success and well-being.",
-            "Standard 8: Meaningful Engagement of Families and Community": "Effective educational leaders engage families and the community in meaningful, reciprocal, and mutually beneficial ways to promote each student’s academic success and well-being.",
-            "Standard 9: Operations and Management": "Effective educational leaders manage school operations and resources to promote each student’s academic success and well-being.",
-            "Standard 10: School Improvement": "Effective educational leaders act as agents of continuous improvement to promote each student’s academic success and well-being."
-        }
-        for name, text in psel_std_data.items():
-            with st.expander(name):
-                st.write(text)
+
+    elif st_cat == "ISTE Suite (Students, Educators, Leaders, Coaches)":
+        st.markdown("### 🚀 International Society for Technology in Education (ISTE) Standards")
                 
     elif st_cat == "ISTE Suite (Students, Educators, Leaders, Coaches)":
         st.markdown("### 🚀 International Society for Technology in Education (ISTE) Standards")
@@ -1049,7 +1054,7 @@ with tab_crowd:
     """, unsafe_allow_html=True)
     
     crowd_role = st.selectbox("Role Involved in the Incident", ["Classroom Teacher", "School Principal", "District Superintendent", "Instructional Coach"], key="crowd_role_key")
-    crowd_standards = st.multiselect("Primary Standards Violated or Involved", ["InTASC Model Core Teaching Standards", "KSDE Building Leadership Standards (PreK–12)", "PSEL 2015 Educational Leadership Standards", "ISTE Standards (Students, Educators, Leaders, Coaches)", "TPACK Technology Integration Framework", "CAEP Educator Preparation Accreditation Standards" ], default=["InTASC Model Core Teaching Standards"], key="crowd_std_key")
+    crowd_standards = st.multiselect("Primary Standards Violated or Involved", ["InTASC Model Core Teaching Standards", "KSDE Building Leadership Standards (PreK–12)", "ISTE Standards (Students, Educators, Leaders, Coaches)", "TPACK Technology Integration Framework", "CAEP Educator Preparation Accreditation Standards" ], default=["InTASC Model Core Teaching Standards"], key="crowd_std_key")
     
     raw_event = st.text_area(
         "Describe the actual real-world event in your own words (e.g. 'Last year a 5th grade teacher took a photo of a student's project and posted it to her personal Facebook with the kid's face visible. The dad got super mad because of custody issues.'):",
