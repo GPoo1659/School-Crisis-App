@@ -266,10 +266,7 @@ PRE_BAKED_SCENARIOS = {
                     "D": "Incorrect. Vague bans with no rubric updates fail to provide transparent assessment criteria, violating InTASC #6."
                 }
             }
-        ]
-    }
-                }
-            }
+        
         ]
     }
 
