@@ -198,7 +198,7 @@ PRE_BAKED_SCENARIOS = {
                 "feedbacks": {
                     "A": "Incorrect. Banning technology fails to align with ISTE Standards which mandate the purposeful infusion of digital tools to enrich professional and classroom practice.",
                     "B": "Correct! This aligns with ISTE #4.4 (Learning Designer) and ISTE #4.7 (Digital Citizen Advocate). Creating an AI usage framework establishes clear, transparent expectations and teaches students responsible, ethical technology use.",
-                    "C": "Incorrect. AI detectors are notoriously unreliable and frequently produce false positives, particularly for English Language Learners, creating equity issues.",
+                    "C" : "Incorrect. AI detectors are notoriously unreliable and frequently produce false positives, particularly for English Language Learners, creating unfairness issues."
                     "D": "Incorrect. Vague bans with no rubric updates fail to provide transparent assessment criteria, violating InTASC #6."
                 }
             }
@@ -348,7 +348,7 @@ st.markdown("""
         🏫 EduLead-SIM: Policy & Pedagogy Collaborative AI Sandbox
     </h1>
     <p style="color: #e0f2fe; margin-top: 0.75rem; font-size: 1.2rem; font-weight: 400; max-width: 92%; line-height: 1.5;">
-        A high-fidelity two-engine AI sandbox bridging <b>NELP Standards</b> (School Leaders), 
+        A high-fidelity two-engine AI sandbox bridging <b>KSDE Building Leadership Standards (PreK–12)</b> (School Leaders), 
         <b>ISTE Standards</b>, and <b>InTASC / PSEL / TPACK / CAEP Frameworks</b> (Educators) 
         to navigate the unpredictable, high-stakes clinical realities of school ecosystems.
     </p>
@@ -464,12 +464,12 @@ with tab_sim:
             
         role = st.selectbox("Select Your Focus Role", ["Classroom Teacher / Preservice Candidate", "School Building Administrator (Principal)", "District Administrator (Superintendent)"])
         topic = st.selectbox("Standards Alignment Focus", [
-            "Ethics & Professional Norms (NELP #2 / PSEL #2 / InTASC #9)",
-            "Equity & Cultural Responsiveness (NELP #3 / PSEL #3 / InTASC #2)",
-            "Technology-Rich Learning Environments (NELP #4 / ISTE Leaders & Coaches / TPACK)",
-            "Policy, Governance, & Advocacy (NELP #7 / PSEL #9 / InTASC #10)",
-            "Program Quality & Continuous Improvement (CAEP R5 / RA5 / PSEL #10)"
-        ])
+    "Ethics & Professional Norms (KSDE Building Leadership Std 2 / PSEL #2 / InTASC #9)",
+    "Student Access, Culture & Climate (KSDE Building Leadership Std 3 / PSEL #3 / InTASC #2)",
+    "Learning, Instruction & Technology (KSDE Building Leadership Std 4 / ISTE Leaders & Coaches / TPACK)",
+    "Mission, Vision & Continuous Improvement (KSDE Building Leadership Std 1 / PSEL #1 & #10 / CAEP R5)",
+    "Program Quality & Continuous Improvement (CAEP R5 / RA5 / PSEL #10)"
+])
         difficulty = st.select_slider("Select Simulation Difficulty", options=["Beginner", "Moderate", "High", "Extreme"])
         
         # Selectable interaction intensity/temperament
@@ -492,15 +492,16 @@ with tab_sim:
                 # Offline Practice Mode Fallback
                 best_match = None
                 if "Preservice" in role:
-                    if "Equity" in topic:
-                        best_match = "Case 3: The Equity Gap (Collaborative Focus)"
-                    else:
-                        best_match = "Case 1: The Plagiarism Plight (Teacher Prep Focus)"
+                    if "Preservice" in role:
+                if "Digital Literacy" in topic or "Student Access" in topic:
+                    best_match = "Case 3: The Digital Literacy Gap (Collaborative Focus)"
                 else:
-                    if "Equity" in topic:
-                        best_match = "Case 3: The Equity Gap (Collaborative Focus)"
-                    else:
-                        best_match = "Case 2: The Silent Board Policy (Leadership Focus)"
+                    best_match = "Case 1: The Plagiarism Plight (Teacher Prep Focus)"
+            else:
+                if "Digital Literacy" in topic or "Student Access" in topic:
+                    best_match = "Case 3: The Digital Literacy Gap (Collaborative Focus)"
+                else:
+                    best_match = "Case 2: The Silent Board Policy (Leadership Focus)"
                 
                 if best_match:
                     st.session_state.offline_case_selection = best_match
@@ -674,25 +675,24 @@ with tab_desk:
     </div>
     """, unsafe_allow_html=True)
     
-    crisis_text = st.text_area(
-        "Describe the active problem you are facing (e.g. parent complaints about AI policy, school security issues, grading equity disputes, special education resource alignment):",
+    grading fairness disputes,
+        "Describe the active problem you are facing (e.g. parent complaints about AI policy, school security issues, grading fairness disputes, special education resource alignment):",
         placeholder="A parent is threatening to sue because we flagged their student's paper as AI-generated, but our district handbook doesn't explicitly mention GenAI. What do I do?",
         height=150
     )
     
     col_desk_1, col_desk_2 = st.columns([1, 1])
     with col_desk_1:
-        standards_selected = st.multiselect("Select standards to audit against:", [
-            "NELP Standard 1: Mission, Vision, and Improvement",
-            "NELP Standard 2: Ethics and Professional Norms",
-            "NELP Standard 3: Equity, Inclusiveness, and Cultural Responsiveness",
-            "NELP Standard 4: Learning and Instruction",
-            "NELP Standard 5: Community and External Leadership",
-            "NELP Standard 6: Operations and Management",
-            "NELP Standard 7: Building Professional Capacity",
+    standards_selected = st.multiselect(
+        "Select standards to audit against:",
+        [
+            "KSDE Building Leadership Std 1: Mission, Vision, and Improvement",
+            "KSDE Building Leadership Std 2: Ethics and Professional Norms",
+            "KSDE Building Leadership Std 3: Student Access, Student Success, School Culture and Climate",
+            "KSDE Building Leadership Std 4: Learning and Instruction",
             "PSEL Standard 1: Mission, Vision, and Core Values",
             "PSEL Standard 2: Ethics and Professional Norms",
-            "PSEL Standard 3: Equity and Cultural Responsiveness",
+            "PSEL Standard 3: Student Access, Support, and Culture",
             "PSEL Standard 4: Curriculum, Instruction, and Assessment",
             "PSEL Standard 5: Community of Care and Support for Students",
             "PSEL Standard 6: Professional Capacity of School Personnel",
@@ -707,8 +707,14 @@ with tab_desk:
             "ISTE Standards for Coaches",
             "TPACK Framework (TK, TCK, CK, PCK, PK, TPK, TPACK)",
             "CAEP 2022 Initial-Level Standards (R1 to R5)",
-            "CAEP 2022 Advanced-Level Standards (RA1 to RA5)"
-        ], default=["NELP Standard 2: Ethics and Professional Norms", "PSEL Standard 2: Ethics and Professional Norms", "ISTE Standards for Educators"])
+            "CAEP 2022 Advanced-Level Standards (RA1 to RA5)",
+        ],
+        default=[
+            "KSDE Building Leadership Std 2: Ethics and Professional Norms",
+            "PSEL Standard 2: Ethics and Professional Norms",
+            "ISTE Standards for Educators",
+        ],
+    )
         
     with col_desk_2:
         output_format = st.selectbox("Preferred Decision Output Style", [
@@ -738,7 +744,7 @@ with tab_desk:
                         "  \"immediate_steps_1_24_h\": \"Markdown text detailing immediate, professional, tactical steps to de-escalate and find facts in the first 24 hours.\",\n"
                         "  \"immediate_steps_2_5_d\": \"Markdown text detailing logical, supportive local resolution steps for the next 2-5 days.\",\n"
                         "  \"communication_templates\": \"Markdown text containing drafted professional emails, meeting agendas, scripts, or board memos matching the user's selected output style, customized specifically to the details of their crisis.\",\n"
-                        "  \"standards_audit\": \"Markdown text providing a detailed legal, regulatory, and professional standard audit linking the crisis actions directly to the selected standards (e.g. NELP, InTASC, ISTE) and incorporating Oklahoma board authorities or policies (such as Parent's Bill of Rights, dress policies, or district discretion).\"\n"
+                        "(e.g. KSDE Building Leadership Standards, InTASC, ISTE)"
                         "}"
                     )
                     prompt_desk = f"""
@@ -802,15 +808,15 @@ with tab_desk:
                 )
                 
             with tab_audit:
-                st.markdown("#### ⚖️ Grounded Standards Analysis")
-                st.info(
-                    "**NELP Standard Component 2.1 (Ethics and Professional Norms):**\n"
-                    "Requires school leaders and staff to reflect on and cultivate professional dispositions (transparency, trust, fairness, collaboration). "
-                    "Conducting a collaborative dialogue instead of issuing immediate disciplinary sanctions directly upholds district integrity and fosters trust.\n\n"
-                    "**NELP Standard Component 7.3 (Policy, Governance & Advocacy):**\n"
-                    "Highlights the need to evaluate and represent district needs. A silent board policy on GenAI must not be filled by random punitive reactions. "
-                    "A systemic exception or local guideline must be drafted collaboratively, advocating for board-level updates."
-                )
+    st.markdown("#### ⚖️ Grounded Standards Analysis")
+    st.info(
+        "**KSDE Building Leadership Standard 2 (Ethics and Professional Norms):**\n"
+        "Requires school leaders and staff to reflect on and cultivate professional dispositions (transparency, trust, fairness, collaboration). "
+        "Conducting a collaborative dialogue instead of issuing immediate disciplinary sanctions directly upholds district integrity and fosters trust.\n\n"
+        "**KSDE Building Leadership Standard 1 & Standard 4 (Mission, Vision, and Improvement / Learning and Instruction):**\n"
+        "Highlights the need to evaluate and represent district needs. A silent board policy on GenAI must not be filled by random punitive reactions. "
+        "A systemic exception or local guideline must be drafted collaboratively, advocating for board-level updates."
+    )
         else:
             # LIVE AI DYNAMIC OUTPUT
             out = st.session_state.last_crisis_output
@@ -881,35 +887,30 @@ with tab_standards:
         <div class="card-title">📚 Standards Reference Library</div>
         <p style="color: #475569; font-size: 1.02rem; line-height: 1.6; margin: 0;">
             Browse the comprehensive libraries of national accrediting and practitioner standards. 
-            This reference contains full text and searchable components of <b>NELP, PSEL, InTASC, ISTE, TPACK, and CAEP</b> 
-            to ground your daily classroom decisions and school leadership strategies in formal benchmarks.
+            This reference contains full text and searchable components of <b>KSDE Building Leadership, PSEL, InTASC, ISTE, TPACK, and CAEP</b> to ground your daily classroom decisions and school leadership strategies in formal benchmarks.
         </p>
     </div>
     """, unsafe_allow_html=True)
-    
+
     st_cat = st.selectbox("Select Framework to Browse:", [
-        "NELP Building-Level Standards (2018)", 
+        "KSDE Building Leadership Standards (PreK–12)",
         "PSEL Standards (2015)",
         "InTASC Model Core Teaching Standards",
         "ISTE Suite (Students, Educators, Leaders, Coaches)",
         "TPACK Framework",
         "CAEP Standards (2022 Initial & Advanced)"
     ])
-    
-    if st_cat == "NELP Building-Level Standards (2018)":
-        st.markdown("### 🏆 National Educational Leadership Preparation (NELP) Standards")
-        st.write("*Approved by the National Policy Board for Educational Administration (NPBEA)*")
-        
-        nelp_std_data = {
-            "Standard 1: Mission, Vision, and Improvement": "Understand and demonstrate the capacity to collaboratively lead, design, and implement a school mission, vision, and process for continuous improvement that reflects a core set of values including data use, technology, equity, diversity, and community.",
-            "Standard 2: Ethics and Professional Norms": "Understand and demonstrate the capacity to advocate for ethical decisions and to cultivate professional norms and culture (equity, integrity, transparency, trust, and lifelong learning).",
-            "Standard 3: Equity, Inclusiveness, and Cultural Responsiveness": "Understand and demonstrate the capacity to develop and maintain a supportive, equitable, culturally responsive, and inclusive school culture.",
-            "Standard 4: Learning and Instruction": "Evaluate, develop, and implement coherent systems of curriculum, instruction, data systems, supports, and assessment.",
-            "Standard 5: Community and External Leadership": "Understand and demonstrate the capacity to represent and support school communities in engaging families, community members, business and civic partners to strengthen learning.",
-            "Standard 6: Operations and Management": "Develop, monitor, evaluate, and manage school systems for operations, resources, technology, and human capital.",
-            "Standard 7: Building Professional Capacity": "Understand and demonstrate the capacity to collaboratively build the professional capacity of educators through systems of support, coaching, and professional development."
+
+    if st_cat == "KSDE Building Leadership Standards (PreK–12)":
+        st.markdown("### 🏆 KSDE Building Leadership Standards (PreK–12)")
+        st.write("*Kansas State Department of Education Building Leadership Program Standards*")
+        ksde_std_data = {
+            "Standard 1: Mission, Vision, and Improvement": "Understand and demonstrate the capacity to collaboratively lead, design, and implement a school mission, vision, and process for continuous improvement that reflects core priorities including data use, technology, student success, and community.",
+            "Standard 2: Ethics and Professional Norms": "Understand and demonstrate the capacity to advocate for ethical decisions and to cultivate professional norms and culture (integrity, transparency, trust, and lifelong learning).",
+            "Standard 3: Student Access, Student Success, School Culture and Climate": "Understand and demonstrate the capacity to develop and maintain fair and effective access to resources and opportunities, culturally responsive practices, and a supportive, inclusive school culture and climate.",
+            "Standard 4: Learning and Instruction": "Evaluate, develop, and implement coherent systems of curriculum, instruction, data systems, supports, and assessment."
         }
-        for name, text in nelp_std_data.items():
+        for name, text in ksde_std_data.items():
             with st.expander(name):
                 st.write(text)
                 
@@ -920,7 +921,7 @@ with tab_standards:
         psel_std_data = {
             "Standard 1: Mission, Vision, and Core Values": "Effective educational leaders develop, advocate, and enact a shared mission, vision, and core values of high-quality education and academic success and well-being of each student.",
             "Standard 2: Ethics and Professional Norms": "Effective educational leaders act ethically and according to professional norms to promote each student’s academic success and well-being.",
-            "Standard 3: Equity and Cultural Responsiveness": "Effective educational leaders strive for equity of educational opportunity and culturally responsive practices to promote each student’s academic success and well-being.",
+            "Standard 3: Student Access, Student Success, School Culture and Climate": "Effective educational leaders foster a supportive, inclusive school culture and climate with fair and effective access to resources and opportunities to promote each student’s academic success and well-being.",
             "Standard 4: Curriculum, Instruction, and Assessment": "Effective educational leaders develop and support intellectually rigorous and coherent systems of curriculum, instruction, and assessment to promote each student’s academic success and well-being.",
             "Standard 5: Community of Care and Support for Students": "Effective educational leaders cultivate an inclusive, caring, and supportive school community that promotes the academic success and well-being of each student.",
             "Standard 6: Professional Capacity of School Personnel": "Effective educational leaders develop the professional capacity and practice of school personnel to promote each student’s academic success and well-being.",
@@ -1048,14 +1049,7 @@ with tab_crowd:
     """, unsafe_allow_html=True)
     
     crowd_role = st.selectbox("Role Involved in the Incident", ["Classroom Teacher", "School Principal", "District Superintendent", "Instructional Coach"], key="crowd_role_key")
-    crowd_standards = st.multiselect("Primary Standards Violated or Involved", [
-        "InTASC Model Core Teaching Standards",
-        "NELP Building-Level Leadership Standards",
-        "PSEL 2015 Educational Leadership Standards",
-        "ISTE Standards (Students, Educators, Leaders, Coaches)",
-        "TPACK Technology Integration Framework",
-        "CAEP Educator Preparation Accreditation Standards"
-    ], default=["InTASC Model Core Teaching Standards"], key="crowd_std_key")
+    crowd_standards = st.multiselect("Primary Standards Violated or Involved", ["InTASC Model Core Teaching Standards", "KSDE Building Leadership Standards (PreK–12)", "PSEL 2015 Educational Leadership Standards", "ISTE Standards (Students, Educators, Leaders, Coaches)", "TPACK Technology Integration Framework", "CAEP Educator Preparation Accreditation Standards" ], default=["InTASC Model Core Teaching Standards"], key="crowd_std_key")
     
     raw_event = st.text_area(
         "Describe the actual real-world event in your own words (e.g. 'Last year a 5th grade teacher took a photo of a student's project and posted it to her personal Facebook with the kid's face visible. The dad got super mad because of custody issues.'):",
@@ -1078,7 +1072,7 @@ with tab_crowd:
                     "Your job is to take a raw, unstructured real-world incident and:\n"
                     "1. SCRUB all personal identifiable information (PII) including real names, cities, schools, and districts. Replace them with realistic but generalized descriptors.\n"
                     "2. Polish the narrative into an engaging, 2-3 paragraph professional case study.\n"
-                    "3. Align the case study with national educational standards (InTASC, NELP, or ISTE).\n"
+                    "3. Align the case study with educational standards (InTASC, KSDE Building Leadership Standards, or ISTE).\n"
                     "4. Generate exactly TWO challenging multiple-choice questions (Checkpoints) with 4 options each (A, B, C, D) and detailed, high-pedagogy feedback explaining why every single option is correct or incorrect based on professional ethics and standards.\n"
                     "You must respond ONLY with a valid JSON object with this exact structure:\n"
                     "{\n"
