@@ -207,7 +207,8 @@ PRE_BAKED_SCENARIOS = {
     "Case 2: The Silent Board Policy (Leadership Focus)": {
         "title": "Case 2: The Silent Board Policy",
         "audience": "Future School Leader",
-        "focus": "NELP #2 (Ethics & Professional Norms), NELP #7 (Policy, Governance, & Advocacy)",
+        
+        "focus": "KSDE Building Leadership Std 2 (Ethics & Professional Norms), KSDE Std 1 (Mission, Vision, & Improvement)",
         "scenario": (
             "As a newly appointed middle school principal, you discover teachers are highly frustrated "
             "with severe student distractions from smartphones. Your teachers collaboratively propose "
@@ -227,10 +228,10 @@ PRE_BAKED_SCENARIOS = {
                     "D) Postpone any action indefinitely to avoid political conflict."
                 ],
                 "feedbacks": {
-                    "A": "Incorrect. Unilateral policy changes without parent and board engagement frequently backfire, violating NELP #5 (Community Leadership) and NELP #1 (Mission & Vision).",
-                    "B": "Correct! This directly aligns with NELP #5 (engaging families) and NELP #1.2 (using data to lead continuous improvement). It structures a collaborative vision that balances academic focus with safety.",
-                    "C": "Incorrect. Leaving teachers without systemic support damages morale and classroom environments, failing to support staff professional capacity (NELP #7).",
-                    "D": "Incorrect. Indecision violates NELP #2 (Ethics & Professional Norms) which demands that leaders actively advocate for student wellbeing and optimal learning cultures."
+                    "A": "Incorrect. Unilateral policy changes without parent and board engagement frequently backfire, undermining collaborative vision and improvement (KSDE Building Leadership Std 1, Functions 1.1 & 1.2).",
+                    "B": "Correct! This directly aligns with KSDE Building Leadership Std 1 (Functions 1.1 & 1.2 — collaboratively formulating/communicating vision and leading data-informed improvement) while addressing family partnerships and student well-being.",
+                    "C": "Incorrect. Leaving teachers without systemic support damages morale and classroom environments, failing to support staff capacity and school culture (KSDE Building Leadership Std 3 & Std 4).",
+                    "D": "Incorrect. Indecision or avoiding necessary action conflicts with KSDE Building Leadership Std 2 (Ethics & Professional Norms — advocating for ethical decisions and student well-being)."
                 }
             }
         ]
@@ -238,7 +239,7 @@ PRE_BAKED_SCENARIOS = {
     "Case 3: The Equity Gap (Collaborative Focus)": {
         "title": "Case 3: The Equity Gap",
         "audience": "Collaborative (Leader & Teacher)",
-        "focus": "NELP #3 (Equity & Cultural Responsiveness), InTASC #2 (Learning Differences)",
+        "focus": "KSDE Building Leadership Std 3 (Student Access, Student Success, School Culture and Climate), InTASC #2 (Learning Differences)",
         "scenario": (
             "Your district launches a major 1:1 laptop initiative. However, three weeks in, "
             "a teacher notes that English Language Learners (ELL) and students with special needs "
@@ -260,9 +261,9 @@ PRE_BAKED_SCENARIOS = {
                 ],
                 "feedbacks": {
                     "A": "Incorrect. Separating students into technology-haves and have-nots creates an exclusionary educational program, violating InTASC #2 and school-wide equity guidelines.",
-                    "B": "Correct! This beautifully bridges classroom teaching needs (InTASC #2 and #10) with systemic technology leadership (NELP #3 and #4). It ensures equitable access to educational resources, technologies, and services.",
-                    "C": "Incorrect. Shifting the burden to historically marginalized families is highly inequitable and directly violates NELP #3 (Equity & Cultural Responsiveness).",
-                    "D": "Incorrect. Allowing student failure due to systemic access gaps violates the fundamental ethical obligation to promote the well-being and success of each student (NELP #2)."
+                    "B": "Correct! This bridges classroom instruction (InTASC #2 & #10) with building leadership under KSDE Building Leadership Std 3 (Function 3.2 — equitable access to educational resources and technologies) and Std 4.",
+                    "C": "Incorrect. Shifting accessibility and connectivity burdens onto families undermines equitable access to educational resources and opportunities (KSDE Building Leadership Std 3, Function 3.2).",
+                    "D": "Incorrect. Allowing student learning to suffer due to access barriers conflicts with KSDE Building Leadership Std 2 (Ethics & Professional Norms) and Std 3."
                 }
             }
         ]
