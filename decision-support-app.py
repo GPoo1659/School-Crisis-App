@@ -236,10 +236,10 @@ PRE_BAKED_SCENARIOS = {
             }
         ]
     },
-    "Case 3: The Equity Gap (Collaborative Focus)": {
-        "title": "Case 3: The Equity Gap",
+    "Case 3: The Digital Literacy Gap (Collaborative Focus)": {
+        "title": "Case 3: The Digital Literacy Gap",
         "audience": "Collaborative (Leader & Teacher)",
-        "focus": "KSDE Building Leadership Std 3 (Student Access, Student Success, School Culture and Climate), InTASC #2 (Learning Differences)",
+        "focus": "KSDE Building Leadership Std 3 (Student Access, Student Success, School Culture and Climate), KSDE Std 4 (Learning and Instruction), InTASC #2 (Learning Differences)",
         "scenario": (
             "Your district launches a major 1:1 laptop initiative. However, three weeks in, "
             "a teacher notes that English Language Learners (ELL) and students with special needs "
@@ -247,7 +247,7 @@ PRE_BAKED_SCENARIOS = {
             "internet, and the district-issued devices have software blocks that prevent parents "
             "from downloading translation tools or accessibility extensions. The administration's "
             "response is that all software must be standardized for security. How do you resolve this "
-            "disturbing inequity?"
+            "digital literacy gap?"
         ),
         "difficulty": "Extreme",
         "questions": [
@@ -257,18 +257,21 @@ PRE_BAKED_SCENARIOS = {
                     "A) Tell the affected students to do alternative, paper-based assignments at home.",
                     "B) The teacher and principal collaboratively advocate to the IT director to whitelist and pre-install standardized accessibility extensions (e.g., text-to-speech, translation tools) and negotiate district-funded Wi-Fi hotspots for families in need.",
                     "C) Tell parents they must buy their own internet and devices if they want accessibility tools.",
-                    "D) Do nothing and let students grade suffer if they cannot complete online work."
+                    "D) Do nothing and let students' grades suffer if they cannot complete online work."
                 ],
                 "feedbacks": {
-                    "A": "Incorrect. Separating students into technology-haves and have-nots creates an exclusionary educational program, violating InTASC #2 and school-wide equity guidelines.",
-                    "B": "Correct! This bridges classroom instruction (InTASC #2 & #10) with building leadership under KSDE Building Leadership Std 3 (Function 3.2 — equitable access to educational resources and technologies) and Std 4.",
-                    "C": "Incorrect. Shifting accessibility and connectivity burdens onto families undermines equitable access to educational resources and opportunities (KSDE Building Leadership Std 3, Function 3.2).",
+                    "A": "Incorrect. Separating students into unequal technology pathways creates barriers to access and inclusion, conflicting with InTASC #2 and KSDE Building Leadership Std 3 (Function 3.2).",
+                    "B": "Correct! This bridges classroom instruction (InTASC #2 & #10) with building leadership under KSDE Building Leadership Std 3 (Function 3.2 — fair and effective access to educational resources and technologies) and Std 4 (Function 4.2 — digital literacy and instructional practices).",
+                    "C": "Incorrect. Shifting accessibility and connectivity burdens onto families undermines fair and effective access to educational resources and opportunities (KSDE Building Leadership Std 3, Function 3.2).",
                     "D": "Incorrect. Allowing student learning to suffer due to access barriers conflicts with KSDE Building Leadership Std 2 (Ethics & Professional Norms) and Std 3."
                 }
             }
         ]
     }
-}
+                }
+            }
+        ]
+    }
 
 # Core Application Layout
 st.sidebar.markdown("""
