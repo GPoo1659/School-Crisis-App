@@ -467,7 +467,7 @@ with tab_sim:
                         "Student Access, Culture & Climate (KSDE Building Leadership Std 3 / InTASC #2)",
                         "Learning, Instruction & Technology (KSDE Building Leadership Std 4 / ISTE Leaders & Coaches / TPACK)",
                         "Mission, Vision & Continuous Improvement (KSDE Building Leadership Std 1 / CAEP R5)",
-                        "Program Quality & Continuous Improvement (CAEP R5 / RA5)",
+                                            "Program Quality & Continuous Improvement (CAEP R5 / RA5)",
                     ],
                 )
         difficulty = st.select_slider("Select Simulation Difficulty", options=["Beginner", "Moderate", "High", "Extreme"])
@@ -482,12 +482,13 @@ with tab_sim:
                 key="intensity_level",
                 help="Adjusts how confrontational and stressed the stakeholder is in their verbal responses."
             )
-                else:
+        else:
             intensity_level = "Firm & Challenging"
         
         generate_btn = st.button("🚀 Generate Case Scenario")
         
         if generate_btn:
+
             if not api_key:
                 # Offline Practice Mode Fallback
                 best_match = None
