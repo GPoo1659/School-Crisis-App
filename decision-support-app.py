@@ -792,7 +792,7 @@ with tab_desk:
                     "Instead of focusing on digital detection tools, I want to invite [Student Name] to share "
                     "their chemistry insights and walk through the lab report's experiments with me in person. "
                     "This will let us celebrate what they have mastered and confirm exactly where we can "
-                    "support their ongoing learning.\n\n"
+                                        "support their ongoing learning.\n\n"
                     "Please let me know if Monday after school or Tuesday morning works for a quick, 15-minute meeting.\n\n"
                     "Warm regards,\n"
                     "[Educator Name]\n"
@@ -801,15 +801,15 @@ with tab_desk:
                 )
                 
             with tab_audit:
-    st.markdown("#### ⚖️ Grounded Standards Analysis")
-    st.info(
-        "**KSDE Building Leadership Standard 2 (Ethics and Professional Norms):**\n"
-        "Requires school leaders and staff to reflect on and cultivate professional dispositions (transparency, trust, fairness, collaboration). "
-        "Conducting a collaborative dialogue instead of issuing immediate disciplinary sanctions directly upholds district integrity and fosters trust.\n\n"
-        "**KSDE Building Leadership Standard 1 & Standard 4 (Mission, Vision, and Improvement / Learning and Instruction):**\n"
-        "Highlights the need to evaluate and represent district needs. A silent board policy on GenAI must not be filled by random punitive reactions. "
-        "A systemic exception or local guideline must be drafted collaboratively, advocating for board-level updates."
-    )
+                st.markdown("#### ⚖️ Grounded Standards Analysis")
+                st.info(
+                    "**KSDE Building Leadership Standard 2 (Ethics and Professional Norms):**\n"
+                    "Requires school leaders and staff to reflect on and cultivate professional dispositions (transparency, trust, fairness, collaboration). "
+                    "Conducting a collaborative dialogue instead of issuing immediate disciplinary sanctions directly upholds district integrity and fosters trust.\n\n"
+                    "**KSDE Building Leadership Standard 1 & Standard 4 (Mission, Vision, and Improvement / Learning and Instruction):**\n"
+                    "Highlights the need to evaluate and represent district needs. A silent board policy on GenAI must not be filled by random punitive reactions. "
+                    "A systemic exception or local guideline must be drafted collaboratively, advocating for board-level updates."
+                )
         else:
             # LIVE AI DYNAMIC OUTPUT
             out = st.session_state.last_crisis_output
@@ -818,6 +818,7 @@ with tab_desk:
                 st.write(out.get("immediate_steps_1_24_h", "No immediate steps found."))
                 
                 st.markdown("#### 📅 Next 2 to 5 Days: Local Resolution")
+
                 st.write(out.get("immediate_steps_2_5_d", "No long-term steps found."))
                 
             with tab_comm:
