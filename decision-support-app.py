@@ -266,11 +266,11 @@ PRE_BAKED_SCENARIOS = {
                     "D": "Incorrect. Vague bans with no rubric updates fail to provide transparent assessment criteria, violating InTASC #6."
                 }
             }
-        
+
         ]
     }
-
-# Core Application Layout
+}
+273 # Core Application Layout
 st.sidebar.markdown("""
 <div style="
     background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
