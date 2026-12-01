@@ -917,7 +917,7 @@ with tab_standards:
             "Standard 4: Learning and Instruction": (
                 "Evaluate, develop, and implement coherent systems of curriculum, instruction, data systems, "
                 "supports, and assessment that promote high expectations and student learning."
-            ),
+                        ),
             "Standard 5: Community and External Leadership": (
                 "Collaboratively engage with families, community members, partners, and external constituencies "
                 "around shared goals, two-way communication, and community resources."
@@ -931,18 +931,16 @@ with tab_standards:
                 "ongoing staff growth, communication, and leadership."
             ),
         }
-       for name, text in ksde_std_data.items():
+        for name, text in ksde_std_data.items():
             with st.expander(name):
                 st.write(text)
 
     elif st_cat == "ISTE Suite (Students, Educators, Leaders, Coaches)":
         st.markdown("### 🚀 International Society for Technology in Education (ISTE) Standards")
-                
-    elif st_cat == "ISTE Suite (Students, Educators, Leaders, Coaches)":
-        st.markdown("### 🚀 International Society for Technology in Education (ISTE) Standards")
         st.write("*A comprehensive roadmap for the effective use of technology in schools worldwide*")
         
         iste_suite_data = {
+
             "ISTE Standards for Students (DigCit Suite)": (
                 "1.1 Empowered Learner: Students leverage technology to take an active role in choosing, achieving and demonstrating competency in their learning goals, informed by the learning sciences.\n\n"
                 "1.2 Digital Citizen: Students recognize the rights, responsibilities and opportunities of living, learning and working in an interconnected digital world, and they act and model in ways that are safe, legal and ethical.\n\n"
