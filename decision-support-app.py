@@ -270,7 +270,7 @@ PRE_BAKED_SCENARIOS = {
         ]
     }
 }
-273 # Core Application Layout
+# Core Application Layout
 st.sidebar.markdown("""
 <div style="
     background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
@@ -662,7 +662,6 @@ if "last_crisis_text" not in st.session_state:
     st.session_state.last_crisis_text = ""
 if "last_crisis_output" not in st.session_state:
     st.session_state.last_crisis_output = None
-
 with tab_desk:
     st.markdown("""
     <div class="card">
@@ -675,7 +674,7 @@ with tab_desk:
     </div>
     """, unsafe_allow_html=True)
     
-    grading fairness disputes,
+    crisis_input = st.text_area(
         "Describe the active problem you are facing (e.g. parent complaints about AI policy, school security issues, grading fairness disputes, special education resource alignment):",
         placeholder="A parent is threatening to sue because we flagged their student's paper as AI-generated, but our district handbook doesn't explicitly mention GenAI. What do I do?",
         height=150
@@ -683,11 +682,12 @@ with tab_desk:
     
     col_desk_1, col_desk_2 = st.columns([1, 1])
     with col_desk_1:
-    standards_selected = st.multiselect(
-        "Select standards to audit against:",
-        [
-            "KSDE Building Leadership Std 1: Mission, Vision, and Improvement",
+        standards_selected = st.multiselect(
+            "Select standards to audit against:",
+            [
+                "KSDE Building Leadership Std 1: Mission, Vision, and Improvement",
                 "KSDE Building Leadership Std 2: Ethics and Professional Norms",
+
                 "KSDE Building Leadership Std 3: Student Access, Student Success, School Culture and Climate",
                 "KSDE Building Leadership Std 4: Learning and Instruction",
                 "KSDE Building Leadership Std 5: Community and External Leadership",
