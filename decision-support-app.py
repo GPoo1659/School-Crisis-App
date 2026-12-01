@@ -11,15 +11,10 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Custom Styling for modern premium visual identity
+# Custom Styling for modern premium visual identity (Adaptive Light & Dark Mode)
 st.markdown("""
 <style>
-
-    /* Clean up interface by hiding Streamlit default header, main menu, and footer */
-    [data-testid="stHeader"] {
-        visibility: hidden;
-        height: 0%;
-    }
+    /* Hide toolbar/menu/footer while keeping mobile sidebar toggle accessible */
     #MainMenu {
         visibility: hidden;
     }
@@ -30,32 +25,37 @@ st.markdown("""
     [data-testid="stToolbar"] {
         display: none !important;
     }
+    [data-testid="stHeader"] {
+        background-color: transparent !important;
+    }
 
-    /* Global background setup with subtle academic grid paper vibe */
+    /* ================= LIGHT MODE (DEFAULT) ================= */
     [data-testid="stAppViewContainer"] {
         background-color: #f8fafc;
         background-image: radial-gradient(#cbd5e1 0.8px, transparent 0.8px), radial-gradient(#cbd5e1 0.8px, #f8fafc 0.8px);
         background-size: 24px 24px;
         background-position: 0 0, 12px 12px;
+        color: #0f172a;
     }
     
-    /* Premium modern sidebar styling */
     [data-testid="stSidebar"] {
         background-color: #0f172a !important;
         border-right: 1px solid #1e293b;
     }
-    [data-testid="stSidebar"] .stMarkdown, [data-testid="stSidebar"] p, [data-testid="stSidebar"] label {
+    [data-testid="stSidebar"] .stMarkdown,
+    [data-testid="stSidebar"] p,
+    [data-testid="stSidebar"] label {
         color: #f1f5f9 !important;
     }
     [data-testid="stSidebarNav"] {
         background-color: #0f172a !important;
     }
     
-    /* Make custom container cards look like high-end professional dashboard elements */
     .card {
         padding: 2rem;
         border-radius: 16px;
         background-color: #ffffff;
+        color: #0f172a;
         box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
         border: 1px solid #e2e8f0;
         border-left: 6px solid #2563eb;
@@ -78,7 +78,6 @@ st.markdown("""
         gap: 0.5rem;
     }
     
-    /* Custom style for highlighted text and JSON summaries */
     .highlight {
         background-color: #f8fafc;
         border: 1px solid #e2e8f0;
@@ -89,7 +88,6 @@ st.markdown("""
         color: #334155;
     }
     
-    /* Accent borders for expanders and lists */
     .stExpander {
         border-radius: 12px !important;
         background-color: #ffffff !important;
@@ -103,7 +101,6 @@ st.markdown("""
         box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.03) !important;
     }
     
-    /* Re-stylized streamlit native tabs */
     .stTabs [data-baseweb="tab-list"] {
         gap: 12px;
         background-color: #f1f5f9;
@@ -128,6 +125,48 @@ st.markdown("""
         background-color: #ffffff !important;
         color: #1e3a8a !important;
         box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+    }
+
+    /* ================= DARK MODE OVERRIDES ================= */
+    @media (prefers-color-scheme: dark) {
+        [data-testid="stAppViewContainer"] {
+            background-color: #0b1120 !important;
+            background-image: radial-gradient(#1e293b 0.8px, transparent 0.8px), radial-gradient(#1e293b 0.8px, #0b1120 0.8px) !important;
+            color: #f1f5f9 !important;
+        }
+        .card {
+            background-color: #1e293b !important;
+            color: #f1f5f9 !important;
+            border: 1px solid #334155 !important;
+            border-left: 6px solid #3b82f6 !important;
+        }
+        .card p, .card span, .card li, .card div {
+            color: #cbd5e1 !important;
+        }
+        .card-title {
+            color: #93c5fd !important;
+        }
+        .highlight {
+            background-color: #0f172a !important;
+            border-color: #334155 !important;
+            color: #e2e8f0 !important;
+        }
+        .stExpander {
+            background-color: #1e293b !important;
+            border-color: #334155 !important;
+        }
+        .stTabs [data-baseweb="tab-list"] {
+            background-color: #1e293b !important;
+            border-color: #334155 !important;
+        }
+        .stTabs [data-baseweb="tab"] {
+            color: #94a3b8 !important;
+        }
+        .stTabs [data-baseweb="tab"]:hover,
+        .stTabs [aria-selected="true"] {
+            background-color: #0f172a !important;
+            color: #93c5fd !important;
+        }
     }
     
     /* Spruce up Streamlit main buttons */
@@ -154,6 +193,7 @@ st.markdown("""
     }
 </style>
 """, unsafe_allow_html=True)
+
 
 # Pre-baked Case Study Database (Offline Fallback)
 PRE_BAKED_SCENARIOS = {
