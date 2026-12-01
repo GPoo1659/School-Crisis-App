@@ -262,7 +262,7 @@ PRE_BAKED_SCENARIOS = {
                 "feedbacks": {
                     "A": "Incorrect. Banning technology fails to align with ISTE Standards which mandate the purposeful infusion of digital tools to enrich professional and classroom practice.",
                     "B": "Correct! This aligns with ISTE #4.4 (Learning Designer) and ISTE #4.7 (Digital Citizen Advocate). Creating an AI usage framework establishes clear, transparent expectations and teaches students responsible, ethical technology use.",
-                    "C": "Incorrect. AI detectors are notoriously unreliable and frequently produce false positives, particularly for English Language Learners, creating unfairness issues.",
+                    "C" : "Incorrect. AI detectors are notoriously unreliable and frequently produce false positives, particularly for English Language Learners, creating unfairness issues.",
                     "D": "Incorrect. Vague bans with no rubric updates fail to provide transparent assessment criteria, violating InTASC #6."
                 }
             }
