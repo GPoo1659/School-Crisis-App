@@ -482,7 +482,7 @@ with tab_sim:
                 key="intensity_level",
                 help="Adjusts how confrontational and stressed the stakeholder is in their verbal responses."
             )
-        else:
+                else:
             intensity_level = "Firm & Challenging"
         
         generate_btn = st.button("🚀 Generate Case Scenario")
@@ -492,22 +492,22 @@ with tab_sim:
                 # Offline Practice Mode Fallback
                 best_match = None
                 if "Preservice" in role:
-                    if "Preservice" in role:
-                if "Digital Literacy" in topic or "Student Access" in topic:
-                    best_match = "Case 3: The Digital Literacy Gap (Collaborative Focus)"
+                    if "Digital Literacy" in topic or "Student Access" in topic:
+                        best_match = "Case 3: The Digital Literacy Gap (Collaborative Focus)"
+                    else:
+                        best_match = "Case 1: The Plagiarism Plight (Teacher Prep Focus)"
                 else:
-                    best_match = "Case 1: The Plagiarism Plight (Teacher Prep Focus)"
-            else:
-                if "Digital Literacy" in topic or "Student Access" in topic:
-                    best_match = "Case 3: The Digital Literacy Gap (Collaborative Focus)"
-                else:
-                    best_match = "Case 2: The Silent Board Policy (Leadership Focus)"
+                    if "Digital Literacy" in topic or "Student Access" in topic:
+                        best_match = "Case 3: The Digital Literacy Gap (Collaborative Focus)"
+                    else:
+                        best_match = "Case 2: The Silent Board Policy (Leadership Focus)"
                 
                 if best_match:
                     st.session_state.offline_case_selection = best_match
                     st.toast(f"🎯 Matched with: {best_match} based on your selections!")
             else:
                 # Live AI Mode Case Generation
+
                 with st.spinner("🔮 Engineering custom scenario on demand..."):
                     system_instruction_sim = (
                         "You are an expert professor of educational leadership and teacher preparation.\n"
