@@ -721,14 +721,13 @@ with tab_desk:
         height=150
     )
     
-    col_desk_1, col_desk_2 = st.columns([1, 1])
+        col_desk_1, col_desk_2 = st.columns([1, 1])
     with col_desk_1:
         standards_selected = st.multiselect(
             "Select standards to audit against:",
             [
                 "KSDE Building Leadership Std 1: Mission, Vision, and Improvement",
                 "KSDE Building Leadership Std 2: Ethics and Professional Norms",
-
                 "KSDE Building Leadership Std 3: Student Access, Student Success, School Culture and Climate",
                 "KSDE Building Leadership Std 4: Learning and Instruction",
                 "KSDE Building Leadership Std 5: Community and External Leadership",
@@ -748,17 +747,21 @@ with tab_desk:
                 "ISTE Standards for Educators",
             ],
         )
-        
+
     with col_desk_2:
-        output_format = st.selectbox("Preferred Decision Output Style", [
-            "Superintendent Briefing & Rapid Action Plan",
-            "Teacher-Parent Mediation Script & Communication Templates",
-            "School Board Policy Exception Memo"
-        ])
-        
+        output_format = st.selectbox(
+            "Preferred Decision Output Style",
+            [
+                "Superintendent Briefing & Rapid Action Plan",
+                "Teacher-Parent Mediation Script & Communication Templates",
+                "School Board Policy Exception Memo",
+            ],
+        )
+
     solve_btn = st.button("🛠️ Resolve Crisis & Generate Solutions")
-    
+
     if solve_btn:
+        crisis_text = locals().get("crisis_text", st.session_state.get("last_crisis_text", "")).strip()
         if not crisis_text:
             st.warning("Please enter some details about your active crisis before running the resolution engine.")
         else:
@@ -772,14 +775,15 @@ with tab_desk:
                     system_instruction_desk = (
                         "You are a highly qualified school superintendent and expert educational policy consultant.\n"
                         "Your job is to analyze the user's school-based crisis and produce a structured, professional resolution plan.\n"
+                        "Audit the crisis against the selected educational standards (e.g., KSDE Building Leadership Standards, InTASC, ISTE).\n"
                         "You must respond ONLY with a valid JSON object with these exact keys:\n"
                         "{\n"
                         "  \"immediate_steps_1_24_h\": \"Markdown text detailing immediate, professional, tactical steps to de-escalate and find facts in the first 24 hours.\",\n"
                         "  \"immediate_steps_2_5_d\": \"Markdown text detailing logical, supportive local resolution steps for the next 2-5 days.\",\n"
-                        "  \"communication_templates\": \"Markdown text containing drafted professional emails, meeting agendas, scripts, or board memos matching the user's selected output style, customized specifically to the details of their crisis.\",\n"
-                        "(e.g. KSDE Building Leadership Standards, InTASC, ISTE)"
+                        "  \"communication_templates\": \"Markdown text containing drafted professional emails, meeting agendas, scripts, or board memos matching the user's selected output style, customized specifically to the details of their crisis.\"\n"
                         "}"
                     )
+
                     prompt_desk = f"""
                     Analyze this real-world school crisis:
                     "{crisis_text}"
