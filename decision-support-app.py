@@ -511,7 +511,7 @@ with tab_sim:
         else:
             sim_mode = "🎮 Practice Case Playroom"
             
-        role = st.selectbox("Select Your Focus Role", ["Classroom Teacher / Preservice Candidate", "School Building Administrator (Principal)", "District Administrator (Superintendent)"])
+        role = st.selectbox("Select Your Focus Role", ["Preservice Teacher", "Classroom Teacher", "School Principal", "District Administrator"])
         topic = st.selectbox(
                     "Standards Alignment Focus",
                     [
