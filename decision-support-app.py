@@ -13,7 +13,8 @@ st.set_page_config(
 )
 
 
-# Initialize per-user session state safely for concurrent workshop participants
+# Initialize per-user session state safely for concurrent users
+
 for _key, _default in {
     "crisis_text": "",
     "last_crisis_text": "",
