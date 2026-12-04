@@ -11,6 +11,15 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
+# Initialize per-user session state safely for concurrent workshop participants
+for _key, _default in {
+    "crisis_text": "",
+    "last_crisis_text": "",
+    "last_crisis_output": None,
+}.items():
+    if _key not in st.session_state:
+        st.session_state[_key] = _default
+
 # Custom Styling for modern premium visual identity (Adaptive Light & Dark Mode)
 st.markdown("""
 <style>
@@ -77,6 +86,7 @@ st.markdown("""
         align-items: center;
         gap: 0.5rem;
     }
+
     
     .highlight {
         background-color: #f8fafc;
@@ -677,7 +687,7 @@ with tab_sim:
                         "Generate your next response in the conversation. Keep it highly realistic and "
                         "deeply customized to the educator's actions."
                     )
-                    system_instruction_reply = (
+                                        system_instruction_reply = (
                         f"You are roleplaying as {st.session_state.antagonist_name}. Do not break character. "
                         "Respond to the user's statements in character, challenging them in a school-based scenario.\n"
                         f"Temperament guidelines: {temperament_inst}\n"
@@ -715,17 +725,19 @@ with tab_desk:
     </div>
     """, unsafe_allow_html=True)
     
-    crisis_input = st.text_area(
+    crisis_text = st.text_area(
         "Describe the active problem you are facing (e.g. parent complaints about AI policy, school security issues, grading fairness disputes, special education resource alignment):",
         placeholder="A parent is threatening to sue because we flagged their student's paper as AI-generated, but our district handbook doesn't explicitly mention GenAI. What do I do?",
-        height=150
+        height=150,
+        key="crisis_text_input"
     )
     
-        col_desk_1, col_desk_2 = st.columns([1, 1])
+    col_desk_1, col_desk_2 = st.columns([1, 1])
     with col_desk_1:
         standards_selected = st.multiselect(
             "Select standards to audit against:",
             [
+
                 "KSDE Building Leadership Std 1: Mission, Vision, and Improvement",
                 "KSDE Building Leadership Std 2: Ethics and Professional Norms",
                 "KSDE Building Leadership Std 3: Student Access, Student Success, School Culture and Climate",
