@@ -505,7 +505,7 @@ with tab_sim:
     
     col1, col2 = st.columns([1, 2])
     
-        with col1:
+    with col1:
         st.markdown("### Simulation Options")
         if api_key:
             sim_mode = st.radio("Choose Sandbox Mode:", ["🚀 Dynamic Roleplay Engine", "🎮 Practice Case Playroom"])
