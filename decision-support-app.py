@@ -512,18 +512,45 @@ with tab_sim:
         else:
             sim_mode = "🎮 Practice Case Playroom"
             
-        role = st.selectbox("Select Your Focus Role", ["Preservice Teacher", "Classroom Teacher", "School Principal", "District Administrator"])
-        topic = st.selectbox(
-                    "Standards Alignment Focus",
-                    [
-                        "Ethics & Professional Norms (KSDE Building Leadership Std 2 / InTASC #9)",
-                        "Student Access, Culture & Climate (KSDE Building Leadership Std 3 / InTASC #2)",
-                        "Learning, Instruction & Technology (KSDE Building Leadership Std 4 / ISTE Leaders & Coaches / TPACK)",
-                        "Mission, Vision & Continuous Improvement (KSDE Building Leadership Std 1 / CAEP R5)",
-                                            "Program Quality & Continuous Improvement (CAEP R5 / RA5)",
-                    ],
-                )
+                role = st.selectbox(
+            "Select Your Focus Role",
+            ["Preservice Teacher", "Classroom Teacher", "School Principal", "District Administrator"],
+        )
+
+        standards_mode = st.radio(
+            "Standards Alignment Mode",
+            ["✨ Auto-Select Relevant Standards", "🎯 Self-Select Standards"],
+            horizontal=True,
+            help="Auto-Select lets the AI choose the best standards for your role and scenario, or switch to Self-Select to pick specific ones.",
+        )
+
+        available_topics = [
+            "Ethics & Professional Norms (KSDE Building Leadership Std 2 / InTASC #9)",
+            "Student Access, Culture & Climate (KSDE Building Leadership Std 3 / InTASC #2)",
+            "Learning, Instruction & Technology (KSDE Building Leadership Std 4 / ISTE Leaders & Coaches / TPACK)",
+            "Mission, Vision & Continuous Improvement (KSDE Building Leadership Std 1 / CAEP R5)",
+            "Program Quality & Continuous Improvement (CAEP R5 / RA5)",
+        ]
+
+        if standards_mode == "🎯 Self-Select Standards":
+            selected_topics = st.multiselect(
+                "Select One or More Standards Focus Areas",
+                available_topics,
+                default=[available_topics[0]],
+            )
+            topic = (
+                ", ".join(selected_topics)
+                if selected_topics
+                else f"Auto-selected most relevant standards for a {role}"
+            )
+        else:
+            topic = (
+                f"Auto-select and align with the most relevant standards for a {role} "
+                f"from: KSDE Building Leadership Standards, InTASC, ISTE, TPACK, and CAEP"
+            )
+
         difficulty = st.select_slider("Select Simulation Difficulty", options=["Beginner", "Moderate", "High", "Extreme"])
+
         
         # Selectable interaction intensity/temperament
         intensity_level = "Firm & Challenging"
