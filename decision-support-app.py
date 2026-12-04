@@ -2,6 +2,7 @@ import streamlit as st
 import json
 import os
 import requests
+import urllib.parse
 
 # Set page configuration
 st.set_page_config(
@@ -10,6 +11,7 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded"
 )
+
 
 # Initialize per-user session state safely for concurrent workshop participants
 for _key, _default in {
