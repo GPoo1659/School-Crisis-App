@@ -1170,10 +1170,59 @@ with tab_crowd:
                     st.markdown(f"**Audience:** `{data_crowd_parsed.get('audience')}` | **Focus:** `{data_crowd_parsed.get('focus')}`")
                     st.write(data_crowd_parsed.get("scenario"))
                     
-                    # Show JSON representation so they can copy/save it
+                                      # Clean export options (Download, Email, Copy, plus collapsed JSON)
                     st.markdown("---")
-                    st.markdown("#### 📥 Shareable Case JSON")
-                    st.write("You can copy this JSON to share with your workshop facilitator or import into other classes:")
-                    st.json(data_crowd_parsed)
+                    st.markdown("#### 📤 Save, Copy, or Email Your Case")
+
+                    clean_case_lines = [
+                        "EDULEAD-SIM: GENERATED CASE SCENARIO",
+                        "=" * 60,
+                        "",
+                    ]
+                    if isinstance(data_crowd_parsed, dict):
+                        for k, v in data_crowd_parsed.items():
+                            label = str(k).replace("_", " ").upper()
+                            if isinstance(v, list):
+                                formatted_val = "\n".join(f"  - {item}" for item in v)
+                            else:
+                                formatted_val = str(v)
+                            clean_case_lines.append(f"{label}:\n{formatted_val}\n")
+                    else:
+                        clean_case_lines.append(str(data_crowd_parsed))
+
+                    clean_case_text = "\n".join(clean_case_lines)
+
+                    col_exp_1, col_exp_2 = st.columns([1, 1])
+                    with col_exp_1:
+                        st.download_button(
+                            label="📄 Download Clean Case (.txt)",
+                            data=clean_case_text,
+                            file_name="EduLead_Case_Scenario.txt",
+                            mime="text/plain",
+                            use_container_width=True,
+                        )
+
+                    with col_exp_2:
+                        subject = urllib.parse.quote("EduLead-SIM: Generated Case Scenario")
+                        body = urllib.parse.quote(
+                            clean_case_text[:1800]
+                            + (
+                                "\n\n[Truncated for email link — use 'Download Clean Case' for full text]"
+                                if len(clean_case_text) > 1800
+                                else ""
+                            )
+                        )
+                        st.link_button(
+                            "✉️ Open in Email App",
+                            f"mailto:?subject={subject}&body={body}",
+                            use_container_width=True,
+                        )
+
+                    with st.expander("📋 View / Copy Clean Text (For Webmail or Google Docs)"):
+                        st.code(clean_case_text, language=None)
+
+                    with st.expander("📥 Advanced: View Raw Shareable Case JSON"):
+                        st.write("Copy this JSON to share with a facilitator or import into another session:")
+                        st.json(data_crowd_parsed)
                 else:
                     st.error("Failed to parse the crowdsourced case. Please check your API key or description and try again.")
