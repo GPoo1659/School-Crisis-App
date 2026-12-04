@@ -6,14 +6,12 @@ import urllib.parse
 
 # Set page configuration
 st.set_page_config(
-    page_title="EduLead-SIM: Policy & Pedagogy Collaborative AI Sandbox",
+    page_title="EduPractice Lab: AI Scenarios for Educators & School Leaders",
     page_icon="🏫",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
-
-# Initialize per-user session state safely for concurrent users
 
 for _key, _default in {
     "crisis_text": "",
@@ -393,17 +391,18 @@ st.markdown("""
     overflow: hidden;
     border: 1px solid rgba(255, 255, 255, 0.1);
 ">
-    <div style="position: absolute; right: -30px; top: -30px; opacity: 0.08; font-size: 14rem; pointer-events: none;">🏫</div>
+        <div style="position: absolute; right: -30px; top: -30px; opacity: 0.08; font-size: 14rem; pointer-events: none;">🏫</div>
     <h1 style="color: white; margin: 0; font-size: 2.6rem; font-weight: 800; letter-spacing: -0.5px; line-height: 1.2;">
-        🏫 EduLead-SIM: Policy & Pedagogy Collaborative AI Sandbox
+        🏫 EduPractice Lab: AI Scenarios for Educators & School Leaders
     </h1>
-    <p style="color: #e0f2fe; margin-top: 0.75rem; font-size: 1.2rem; font-weight: 400; max-width: 92%; line-height: 1.5;">
-        A high-fidelity two-engine AI sandbox bridging <b>KSDE Building Leadership Standards (PreK–12)</b> (School Leaders), 
-        <b>ISTE Standards</b>, and <b>InTASC / TPACK / CAEP Frameworks</b> (Educators) 
-        to navigate the unpredictable, high-stakes clinical realities of school ecosystems.
+    <p style="color: #e0f2fe; margin-top: 0.75rem; font-size: 1.18rem; font-weight: 400; max-width: 92%; line-height: 1.55;">
+        A realistic AI practice and professional development space where current and future educators and school leaders 
+        can roleplay tough conversations and solve real-world school challenges—aligned with <b>ISTE</b>, <b>InTASC</b>, 
+        <b>TPACK</b>, <b>CAEP</b>, and <b>PreK–12 Leadership Standards</b>. Use it anytime, anywhere—individually, in pairs, or in small groups.
     </p>
 </div>
 """, unsafe_allow_html=True)
+
 
 # Helper Functions for Live Gemini API Integration
 def query_gemini(api_key_val, prompt_val, system_instruction_val=None, json_mode_val=False):
