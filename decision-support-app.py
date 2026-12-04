@@ -687,7 +687,7 @@ with tab_sim:
                         "Generate your next response in the conversation. Keep it highly realistic and "
                         "deeply customized to the educator's actions."
                     )
-                                                            system_instruction_reply = (
+                    system_instruction_reply = (
                         f"You are roleplaying as {st.session_state.antagonist_name}. Do not break character. "
                         "Respond to the user's statements in character, challenging them in a school-based scenario.\n"
                         f"Temperament guidelines: {temperament_inst}\n"
