@@ -505,14 +505,14 @@ with tab_sim:
     
     col1, col2 = st.columns([1, 2])
     
-    with col1:
+        with col1:
         st.markdown("### Simulation Options")
         if api_key:
             sim_mode = st.radio("Choose Sandbox Mode:", ["🚀 Dynamic Roleplay Engine", "🎮 Practice Case Playroom"])
         else:
             sim_mode = "🎮 Practice Case Playroom"
-            
-    role = st.selectbox(
+
+        role = st.selectbox(
             "Select Your Focus Role",
             ["Preservice Teacher", "Classroom Teacher", "School Principal", "District Administrator"],
         )
@@ -548,6 +548,7 @@ with tab_sim:
                 f"Auto-select and align with the most relevant standards for a {role} "
                 f"from: KSDE Building Leadership Standards, InTASC, ISTE, TPACK, and CAEP"
             )
+
 
         difficulty = st.select_slider("Select Simulation Difficulty", options=["Beginner", "Moderate", "High", "Extreme"])
 
